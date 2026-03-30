@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Medex - Medical Website</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        header {
+            background: white;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 20px;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            padding-bottom: 5px;
+        }
+        .top-bar .email, .top-bar .call, .top-bar .location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .top-bar .social-icons a {
+            margin-left: 10px;
+            color: #3b5998; /* Facebook Blue */
+        }
+        nav {
+            background: linear-gradient(90deg, #007bff, #28a745);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        nav .logo {
+            display: flex;
+            align-items: center;
+            margin-right: 30px;
+            color: #007bff;
+            font-weight: bold;
+            font-size: 20px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        nav ul li {
+            padding: 5px 10px;
+        }
+        nav ul li.home {
+            background: white;
+            color: #007bff;
+            border-radius: 3px;
+        }
+        nav .book-appointment {
+            margin-left: auto;
+            background: #007bff;
+            padding: 7px 15px;
+            border-radius: 3px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: url('https://i.imgur.com/fkDyRD7.jpg') center center/cover no-repeat;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+        }
+        .hero-content {
+            max-width: 600px;
+            text-align: left;
+            background: rgba(0,0,0,0.3);
+            padding: 20px 30px;
+            border-radius: 8px;
+        }
+        .hero-content h1 {
+            font-size: 2.8em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .hero-content p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        .hero-content select, .hero-content button {
+            font-size: 1em;
+            padding: 10px 15px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 20px;
+        }
+        .hero-content select {
+            width: 180px;
+        }
+        .hero-content button {
+            background-color: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+        .hero-content button:hover {
+            background-color: #218838;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            display: flex;
+            justify-content: space-around;
+            padding: 40px 20px;
+            background: #f9f9f9;
+        }
+        .welcome-text {
+            max-width: 600px;
+            padding-right: 40px;
+        }
+        .welcome-text h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        .features {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+        }
+        .feature {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            flex: 1;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .feature img {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 10px;
+        }
+        .feature h4 {
+            margin-bottom: 10px;
+            color: #007bff;
+        }
+        .feature p {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        /* Appointment Form */
+        .appointment-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        .appointment-form h3 {
+            color: #007bff;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        .appointment-form label {
+            font-size: 0.85em;
+            color: #007bff;
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .appointment-form input, 
+        .appointment-form select {
+            width: 100%;
+            padding: 8px 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+        .appointment-form button {
+            background: #007bff;
+            border: none;
+            padding: 10px 15px;
+            color: white;
+            font-weight: 700;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+        .appointment-form button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="email">📧 youremail@gmail.com</div>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook">🔵</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📸</a>
+                <a href="#" aria-label="LinkedIn">🔗</a>
+            </div>
+            <div class="call">📞 Free Call: <strong>+1 234 456 78910</strong></div>
+            <div class="location">📍 Our Location: 121 King Street, New York, NY 10016</div>
+        </div>
+        <nav>
+            <a href="#" class="logo">MEDEX</a>
+            <ul>
+                <li class="home">Home</li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Doctors</a></li>
+                <li><a href="#">Departments</a></li>
+                <li><a href="#">Pricing</a></li>
+                <li><a href="#">Gallery</a></li>
+                <li><a href="#">Blog</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+            <button class="book-appointment">Book An Appointment</button>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>The Most Valuable Thing is Your Health</h1>
+            <p>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove.</p>
+
+            <select>
+                <option>Select Department</option>
+                <option>Cardiology</option>
+                <option>Neurology</option>
+                <option>Dermatology</option>
+                <option>Gynecology</option>
+            </select>
+            <button>BOOK APPOINTMENT</button>
+        </div>
+    </section>
+
+    <section class="welcome-section">
+        <div class="welcome-text">
+            <h2>Welcome to <span style="color:#007bff;">Medex</span></h2>
+            <div class="features">
+                <div class="feature">
+                    <img src="https://img.icons8.com/ios/50/007bff/ambulance.png" alt="Emergency Help" />
+                    <h4>Emergency Help</h4>
+                    <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                </div>
+                <div class="feature">
+                    <img src="https://img.icons8.com/ios/50/007bff/doctor-male.png" alt="Qualified Doctors" />
+                    <h4>Qualified Doctors</h4>
+                    <p>A small river named Duden flows by their place and supplies it with the necessary regelialia.</p>
+                </div>
+            </div>
+        </div>
+        <form class="appointment-form" action="#" method="post">
+            <h3>Appointment Form</h3>
+            <label for="firstName">First Name</label>
+            <input id="firstName" type="text" placeholder="First Name" required />
+            <label for="lastName">Last Name</label>
+            <input id="lastName" type="text" placeholder="Last Name" required />
+            <label for="service">Select Your Service</label>
+            <select id="service" required>
+                <option value="" disabled selected>Select Service</option>
+                <option>Cardiology</option>
+                <option>Neurology</option>
+                <option>General Checkup</option>
+                <option>Orthopedics</option>
+            </select>
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+</body>
+</html>
